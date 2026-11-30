@@ -70,7 +70,7 @@
     #dlList { display: block; text-align: left; background: #fff; border: 1px solid #ccc; border-radius: 5px; padding: 8px; margin-top: 4px; }
     #dlList ul { list-style: none; padding: 0; margin: 0 0 8px 0; display: grid; grid-template-columns: 1fr; gap: 4px 8px; }
     #dlList li { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; padding: 5px 6px; border: 1px solid #eee; border-radius: 5px; background: #fafafa; font-size: 13px; box-sizing: border-box; min-width: 0; }
-    #dlList li .song-name { flex: 1 1 100%; min-width: 0; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; word-break: break-word; }
+    #dlList li .song-name { flex: 1 1 100%; min-width: 0; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; word-break: break-word; color: #0a66ff; font-weight: 700; }
     #dlList li a { color: #2e7d32; white-space: nowrap; min-height: 28px; padding: 2px 8px; font-size: 12px; display: inline-flex; align-items: center; text-decoration: none; border: 1px solid #2e7d32; border-radius: 14px; background: #fff; }
     #dlList li .no-save { color: #888; white-space: nowrap; min-height: 28px; padding: 2px 8px; font-size: 12px; display: inline-flex; align-items: center; border: 1px solid #ccc; border-radius: 14px; background: #f0f0f0; }
     #dlList li.dl-heading { grid-column: 1 / -1; display: block; font-weight: bold; color: purple; background: #f3e9f7; border: none; border-bottom: 2px solid purple; border-radius: 0; padding: 5px 4px; margin-top: 2px; font-size: 14px; }
@@ -205,7 +205,6 @@
       { file: "hp-music/furusato_kitahara.aac", title: "ふるさとの話をしよう" },
       { file: "hp-music/funaki_koukou_sannensei.aac", title: "高校三年生" },
       { file: "hp-music/島の風にのせてsasori.mp3", title: "島の風にのせてsasori" },
-      { file: "hp-music/奄美よ、ふるさとよsasori.mp3", title: "奄美よ、ふるさとよsasori" },
       { file: "hp-music/奄美の親と子の思いsasori.mp3", title: "奄美の親と子の思いsasori" },
       { file: "hp-music/ふるさとよ！sasori.mp3", title: "ふるさとよ！sasori" },
       { file: "hp-music/さあ！奄美へ行こうsasori.mp3", title: "さあ！奄美へ行こうsasori" }
@@ -406,7 +405,7 @@
     const dlCurrentNote = document.getElementById("dlCurrentNote");
     const dlList = document.getElementById("dlList");
     const dlListItems = document.getElementById("dlListItems");
-    function isDownloadable(t) { return !!t && /sasori$/i.test(String(t.title).trim()); }
+    function isDownloadable(t) { return !!t && /sasori(-v)?$/i.test(String(t.title).trim()); }
     function dlName(t) {
       var m = String(t.file).match(/\.[A-Za-z0-9]+$/);
       return String(t.title).trim().replace(/[\\\/:*?"<>|]/g, "_") + (m ? m[0] : "");
@@ -436,9 +435,9 @@
     const municipalSongs = [
       { town: "喜界町", file: "hp-music/「サンゴの島　喜界町」sasori.mp3" },
       { town: "龍郷町", file: "hp-music/「龍の郷（さと）に光満ちて－龍郷町」sasori.mp3" },
-      { town: "奄美市", file: "hp-music/「結（ゆい）の街-奄美市」sasori.mp3" },
-      { town: "大和村", file: "hp-music/「大和（やまと）の風に吹かれて－大和村」sasori.mp3" },
-      { town: "宇検村", file: "hp-music/「焼内の海に生きて－宇検村」sasori.mp3" },
+      { town: "奄美市", file: "hp-music/はるかな海の ふるさと奄美市sasori-v.mp3" },
+      { town: "大和村", file: "hp-music/「大和（やまと）の風に吹かれて－大和村」sasori-v.mp3" },
+      { town: "宇検村", file: "hp-music/「焼内の海に生きて－宇検村」sasori-v.mp3" },
       { town: "瀬戸内町", file: "hp-music/「大島海峡に生きて－瀬戸内町」sasori.mp3" },
       { town: "徳之島町", file: "hp-music/「闘牛の島に生きて－徳之島町」sasori.mp3" },
       { town: "天城町", file: "hp-music/「井之川岳に誓いて－天城町」sasori.mp3" },
